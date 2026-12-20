@@ -14,6 +14,21 @@ tasks:
     cmds:
       - '{{.COMPOSE}} run --rm php composer install'
 
+  update:
+    desc: Обновить Composer-зависимости
+    cmds:
+      - '{{.COMPOSE}} run --rm php composer update'
+
+  console:
+    desc: Запустить команду bin/console в контейнере
+    cmds:
+      - '{{.COMPOSE}} run --rm php bin/console {{.CLI_ARGS}}'
+
+  test:
+    desc: Запустить PHPUnit
+    cmds:
+      - '{{.COMPOSE}} run --rm php vendor/bin/phpunit'
+
 
   bash:
     desc: Открыть bash внутри контейнера
@@ -23,7 +38,7 @@ tasks:
   up:
     desc: Поднять контейнеры в фоне
     cmds:
-      - '{{.COMPOSE}} up'
+      - '{{.COMPOSE}} up -d'
 
   down:
     desc: Остановить и удалить контейнеры

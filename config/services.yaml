@@ -18,6 +18,19 @@ services:
     # this creates a service per class whose id is the fully-qualified class name
     App\:
         resource: '../src/'
+        exclude:
+            - '../src/Domain/ValueObject/'
+            - '../src/Domain/Enum/'
+            - '../src/DTO/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+
+    # ValueObject classes are registered as services only to receive the
+    # #[DoctrineType] autoconfiguration tag. They are never instantiated by the container.
+    App\Domain\ValueObject\:
+        resource: '../src/Domain/ValueObject/'
+        autoconfigure: true
+        autowire: false
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
