@@ -1,0 +1,16 @@
+name: symfony-value-object-demo
+
+services:
+  php:
+    build:
+      context: ..
+      dockerfile: docker/php/Dockerfile
+    working_dir: /app
+    user: developer
+    command: ["bash", "-c", "symfony server:start --no-tls"]
+    volumes:
+      - ..:/app
+    ports:
+      - "${APP_PORT}:8000"
+    environment:
+      XDEBUG_MODE: "off"

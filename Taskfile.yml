@@ -1,0 +1,31 @@
+version: '3'
+
+vars:
+  COMPOSE: docker compose --project-directory=docker
+
+tasks:
+  build:
+    desc: Собрать Docker-образ PHP
+    cmds:
+      - '{{.COMPOSE}} build'
+
+  install:
+    desc: Установить Composer-зависимости
+    cmds:
+      - '{{.COMPOSE}} run --rm php composer install'
+
+
+  bash:
+    desc: Открыть bash внутри контейнера
+    cmds:
+      - '{{.COMPOSE}} run --rm php bash'
+
+  up:
+    desc: Поднять контейнеры в фоне
+    cmds:
+      - '{{.COMPOSE}} up'
+
+  down:
+    desc: Остановить и удалить контейнеры
+    cmds:
+      - '{{.COMPOSE}} down'
