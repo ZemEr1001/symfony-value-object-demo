@@ -5,9 +5,14 @@ vars:
 
 tasks:
   build:
-    desc: Собрать Docker-образ PHP
+    desc: Собрать Docker-образы
     cmds:
       - '{{.COMPOSE}} build'
+
+  push:
+      desc: Отправить Docker-образы
+      cmds:
+          - '{{.COMPOSE}} push'
 
   install:
     desc: Установить Composer-зависимости

@@ -1,5 +1,7 @@
 FROM php:8.5-cli
 
+LABEL org.opencontainers.image.source="https://github.com/ZemEr1001/symfony-value-object-demo"
+
 ARG USER_ID=1000
 ARG GROUP_ID=1000
 

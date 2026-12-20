@@ -2,6 +2,7 @@ name: symfony-value-object-demo
 
 services:
   php:
+    image: ${PHP_CLI_IMAGE}
     build:
       context: ..
       dockerfile: docker/php/Dockerfile
